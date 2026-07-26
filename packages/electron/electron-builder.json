@@ -1,0 +1,30 @@
+{
+  "appId": "com.whatsappmonitor.desktop",
+  "productName": "WhatsApp Monitor",
+  "electronVersion": "34.5.8",
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "main.js",
+    "icon.png",
+    "package.json",
+    "../backend/dist/**/*",
+    "../backend/package.json",
+    "../frontend/dist/**/*",
+    "../shared/**/*"
+  ],
+  "win": {
+    "icon": "icon.png",
+    "target": [
+      "nsis",
+      "portable"
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  }
+}

@@ -2,8 +2,16 @@
   "name": "shared",
   "version": "1.0.0",
   "description": "Shared types and generated Prisma client for WhatsApp Monitor",
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "main": "src/generated/prisma/index.js",
+  "types": "src/generated/prisma/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/generated/prisma/index.d.ts",
+      "import": "./src/generated/prisma/index.js",
+      "default": "./src/generated/prisma/index.js"
+    }
+  },
   "scripts": {
     "build": "tsc"
   },

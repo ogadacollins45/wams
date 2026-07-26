@@ -7,8 +7,10 @@ import { KeywordsPage } from '@/pages/KeywordsPage';
 import { RulesPage } from '@/pages/RulesPage';
 import { MatchesPage } from '@/pages/MatchesPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { useSoundNotification } from '@/hooks/useSoundNotification';
 
 function App() {
+  useSoundNotification();
   return (
     <>
       <Routes>

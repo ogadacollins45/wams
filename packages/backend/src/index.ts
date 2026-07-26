@@ -1,5 +1,8 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
 import logger from './lib/logger.js';
 import whatsappRoutes from './routes/whatsapp.js';
 import chatsRoutes from './routes/chats.js';
@@ -12,11 +15,13 @@ import { whatsappClient } from './services/whatsapp.js';
 import { initChatSync } from './services/chatSync.js';
 import { initRuleEngine } from './services/ruleEngine.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 const port = process.env.PORT || 3001;
-
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '20mb' }));
 
 // ── Health check ───────────────────────────────────────────────
 app.get('/api/health', (req, res) => {
@@ -64,6 +69,21 @@ app.use('/api/rules', rulesRoutes);
 app.use('/api/matches', matchesRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/events', eventsRoutes);
+
+// ── Serve Frontend Production Build (if available) ─────────────
+const possibleFrontendDirs = [
+  path.resolve(__dirname, '../../frontend/dist'),
+  path.resolve(__dirname, '../../../frontend/dist'),
+];
+const frontendDist = possibleFrontendDirs.find((dir) => fs.existsSync(dir));
+
+if (frontendDist) {
+  logger.info(`Serving static frontend assets from ${frontendDist}`);
+  app.use(express.static(frontendDist));
+  app.get(/.*/, (req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
 
 // ── Start server & connect WhatsApp ────────────────────────────
 app.listen(port, async () => {

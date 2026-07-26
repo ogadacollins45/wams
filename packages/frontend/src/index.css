@@ -7,83 +7,118 @@
 
 @layer base {
   .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif
+    --font-heading: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   :root {
-    --background: oklch(1 0 0);
+    --background: oklch(0.99 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
+    --primary: oklch(0.55 0.22 255);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.96 0 0);
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.48 0 0);
+    --accent: oklch(0.96 0 0);
     --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
+    --destructive: oklch(0.6 0.22 27);
+    --border: oklch(0.92 0 0);
+    --input: oklch(0.92 0 0);
+    --ring: oklch(0.55 0.22 255);
+    --chart-1: oklch(0.55 0.22 255);
+    --chart-2: oklch(0.65 0.18 150);
+    --chart-3: oklch(0.75 0.16 65);
+    --chart-4: oklch(0.60 0.20 300);
+    --chart-5: oklch(0.58 0.21 25);
+    --radius: 1rem;
+    --sidebar: oklch(0.99 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-primary: oklch(0.55 0.22 255);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.96 0 0);
     --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0)
-  }
-  .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0)
+    --sidebar-border: oklch(0.92 0 0);
+    --sidebar-ring: oklch(0.55 0.22 255);
   }
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#FBFBFD] text-[#1D1D1F] font-sans antialiased selection:bg-[#0071E3]/20 selection:text-[#0071E3];
   }
-  html {
-    @apply font-sans;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+  code, pre, .font-mono, .font-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .apple-mesh-bg {
+    background: 
+      radial-gradient(circle at 15% 15%, rgba(0, 113, 227, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(94, 92, 230, 0.04) 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(52, 199, 89, 0.04) 0%, transparent 50%),
+      #FBFBFD;
+  }
+  .apple-card, .glass-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.035), 0 0 1px 1px rgba(255, 255, 255, 0.8) inset;
+  }
+  .apple-card-hover, .glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .apple-card-hover:hover, .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 113, 227, 0.22);
+    box-shadow: 0 20px 40px -15px rgba(0, 113, 227, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
+    transform: translateY(-2px);
+  }
+  .apple-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+  }
+  .apple-pill-active {
+    background-color: #0071E3;
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.32);
+    font-weight: 600;
+  }
+  .apple-pill-inactive {
+    background-color: rgba(0, 0, 0, 0.04);
+    color: #1D1D1F;
+    transition: all 0.2s ease;
+  }
+  .apple-pill-inactive:hover {
+    background-color: rgba(0, 0, 0, 0.07);
+    color: #000000;
+  }
+  .glow-blue {
+    box-shadow: 0 8px 25px -4px rgba(0, 113, 227, 0.35);
+  }
+  .glow-emerald {
+    box-shadow: 0 8px 25px -4px rgba(52, 199, 89, 0.35);
+  }
+  .glow-amber {
+    box-shadow: 0 8px 25px -4px rgba(255, 149, 0, 0.35);
+  }
+  @keyframes pulse-live {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.5; }
+  }
+  .animate-pulse-live {
+    animation: pulse-live 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
   }
 }

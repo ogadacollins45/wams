@@ -3,6 +3,21 @@ import { db } from '../lib/db.js';
 import logger from '../lib/logger.js';
 import notifier from 'node-notifier';
 import { sse } from './sse.js';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const possibleIconPaths = [
+  path.resolve(__dirname, '../../../../frontend/src/assets/WAMSlogo.png'),
+  path.resolve(__dirname, '../../../frontend/src/assets/WAMSlogo.png'),
+  path.resolve(__dirname, '../../frontend/dist/WAMSlogo.png'),
+  path.resolve(process.cwd(), 'icon.png'),
+  path.resolve(process.cwd(), 'packages/electron/icon.png'),
+];
+const iconPath = possibleIconPaths.find((p) => fs.existsSync(p));
 
 export function initRuleEngine() {
   whatsappClient.on('message', async (message: NormalizedMessage) => {
@@ -65,6 +80,8 @@ export function initRuleEngine() {
           notifier.notify({
             title: title,
             message: `Matched keyword: "${keyword.text}"\n\n${message.body}`,
+            icon: iconPath,
+            appID: 'WhatsApp Monitor',
             sound: true,
             wait: false,
           });

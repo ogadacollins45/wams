@@ -7,6 +7,9 @@ const DEFAULT_SETTINGS: SettingsMap = {
   notificationSound: true,
   autoReconnect: true,
   pollingIntervalMs: 3000,
+  soundType: 'default',
+  soundName: 'bell',
+  soundDurationSec: 3,
 };
 
 export function useSettings() {

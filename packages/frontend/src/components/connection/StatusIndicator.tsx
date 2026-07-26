@@ -2,43 +2,56 @@ import { cn } from '@/lib/utils';
 
 interface StatusIndicatorProps {
   status: 'disconnected' | 'connecting' | 'qr' | 'connected';
+  isOnline?: boolean;
   showLabel?: boolean;
   className?: string;
 }
 
-const statusConfig = {
+const statusConfig: Record<string, { color: string; badge: string; pulse: boolean; label: string }> = {
   connected: {
-    color: 'bg-emerald-500',
+    color: 'bg-[#34C759]',
+    badge: 'bg-emerald-50 border border-emerald-200/80 text-emerald-700',
     pulse: true,
     label: 'Connected',
   },
   qr: {
-    color: 'bg-amber-500',
+    color: 'bg-[#FF9500]',
+    badge: 'bg-amber-50 border border-amber-200/80 text-amber-700',
     pulse: true,
     label: 'Awaiting QR Scan',
   },
   connecting: {
-    color: 'bg-amber-500',
+    color: 'bg-[#FF9500]',
+    badge: 'bg-amber-50 border border-amber-200/80 text-amber-700',
     pulse: true,
     label: 'Connecting…',
   },
   disconnected: {
-    color: 'bg-red-500',
+    color: 'bg-[#FF3B30]',
+    badge: 'bg-red-50 border border-red-200/80 text-red-600',
     pulse: false,
-    label: 'Disconnected',
+    label: 'Offline (WhatsApp)',
+  },
+  offline: {
+    color: 'bg-[#86868B]',
+    badge: 'bg-neutral-100 border border-neutral-300 text-neutral-600',
+    pulse: false,
+    label: 'Offline (No Internet)',
   },
 };
 
 export function StatusIndicator({
   status,
+  isOnline = true,
   showLabel = true,
   className,
 }: StatusIndicatorProps) {
-  const config = statusConfig[status];
+  const effectiveKey = isOnline === false ? 'offline' : status;
+  const config = statusConfig[effectiveKey] || statusConfig.disconnected;
 
   return (
-    <div className={cn('flex items-center gap-2', className)}>
-      <span className="relative flex h-2.5 w-2.5">
+    <div className={cn('inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-medium shadow-2xs transition-all', config.badge, className)}>
+      <span className="relative flex h-2 w-2">
         {config.pulse && (
           <span
             className={cn(
@@ -49,13 +62,13 @@ export function StatusIndicator({
         )}
         <span
           className={cn(
-            'relative inline-flex h-2.5 w-2.5 rounded-full',
+            'relative inline-flex h-2 w-2 rounded-full',
             config.color
           )}
         />
       </span>
       {showLabel && (
-        <span className="text-xs text-muted-foreground">{config.label}</span>
+        <span className="font-sans font-semibold tracking-tight">{config.label}</span>
       )}
     </div>
   );

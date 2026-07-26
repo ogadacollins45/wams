@@ -2,13 +2,8 @@ import { useState, useEffect } from 'react';
 import { useChats } from '@/hooks/useChats';
 import { useKeywords } from '@/hooks/useKeywords';
 import { createRule, deleteRule, getRules } from '@/api/client';
-import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import { Link2, MessageSquare, Plus, Trash2, Users, User } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import toast from 'react-hot-toast';
 
 export function RulesPage() {
@@ -69,136 +64,183 @@ export function RulesPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Rules</h2>
-        <p className="text-sm text-muted-foreground">
-          Assign keywords to specific chats.
-        </p>
+    <div className="space-y-8">
+      {/* Header Banner - Apple Light Theme */}
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div className="flex items-center gap-2 mb-1">
+            <span className="rounded-full bg-blue-50 px-3 py-0.5 text-[10px] font-bold text-[#0071E3] border border-blue-200">
+              RULES
+            </span>
+          </div>
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#1D1D1F] font-heading">
+            Keyword Rules
+          </h2>
+          <p className="text-sm text-[#86868B]">
+            Choose which keywords trigger alerts for each specific WhatsApp chat.
+          </p>
+        </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-12">
         {/* Left Column: Monitored Chats */}
-        <Card className="border-border/50 flex flex-col h-[calc(100vh-200px)]">
-          <CardHeader className="pb-3 border-b border-border/50 shrink-0">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <MessageSquare className="h-4 w-4 text-muted-foreground" />
-              Monitored Chats
-            </CardTitle>
-          </CardHeader>
-          <ScrollArea className="flex-1">
-            <div className="p-4 space-y-2">
+        <div className="apple-card rounded-3xl border-black/[0.06] flex flex-col h-[650px] md:col-span-5 overflow-hidden shadow-sm">
+          <div className="border-b border-black/[0.05] bg-white/80 p-5">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-2.5 text-base font-bold text-[#1D1D1F] font-heading">
+                <MessageSquare className="h-4 w-4 text-[#0071E3]" />
+                Monitored Chats
+              </span>
+              <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-[10px] font-bold text-[#0071E3]">
+                {monitoredChats.length} CHATS
+              </span>
+            </div>
+          </div>
+          <ScrollArea className="flex-1 p-4">
+            <div className="space-y-2.5">
               {monitoredChats.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 space-y-4 text-center">
-                  <p className="text-sm text-muted-foreground">
-                    You haven't enabled monitoring for any chats yet.
+                <div className="flex flex-col items-center justify-center py-16 px-4 space-y-3 text-center">
+                  <MessageSquare className="h-10 w-10 text-[#86868B]" />
+                  <p className="text-sm font-semibold text-[#1D1D1F]">
+                    No monitored chats yet
                   </p>
-                  <Link to="/chats">
-                    <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                      Go to Chats Page to Enable Monitoring
-                    </Button>
-                  </Link>
+                  <p className="text-xs text-[#86868B]">
+                    Go to Chats and enable monitoring on your chats first.
+                  </p>
                 </div>
               ) : (
                 monitoredChats.map((chat) => (
                   <button
                     key={chat.id}
                     onClick={() => setSelectedChatId(chat.id)}
-                    className={cn(
-                      'w-full flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left transition-colors',
+                    className={`w-full flex items-center justify-between rounded-2xl p-4 text-left transition-all ${
                       selectedChatId === chat.id
-                        ? 'border-emerald-500/50 bg-emerald-500/10'
-                        : 'border-border/50 hover:bg-accent'
-                    )}
+                        ? 'bg-[#0071E3]/10 border border-[#0071E3]/40 shadow-xs'
+                        : 'border border-black/[0.05] bg-white hover:bg-black/[0.02] hover:border-black/[0.1]'
+                    }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-background">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0071E3]">
                         {chat.isGroup ? (
-                          <Users className="h-4 w-4 text-muted-foreground" />
+                          <Users className="h-4 w-4" />
                         ) : (
-                          <User className="h-4 w-4 text-muted-foreground" />
+                          <User className="h-4 w-4" />
                         )}
                       </div>
-                      <span className="text-sm font-medium truncate">
-                        {chat.name || chat.id}
-                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold truncate">
+                          {chat.name || chat.id}
+                        </p>
+                        <p className="text-xs font-mono text-[#86868B] truncate">
+                          {chat.id}
+                        </p>
+                      </div>
                     </div>
-                    {chat.rules && chat.rules.length > 0 && (
-                      <Badge variant="secondary" className="text-xs shrink-0">
-                        {chat.rules.length} {chat.rules.length === 1 ? 'rule' : 'rules'}
-                      </Badge>
+                    {chat.rules && chat.rules.length > 0 ? (
+                      <span className="rounded-full bg-[#0071E3] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-2xs shrink-0">
+                        {chat.rules.length} {chat.rules.length === 1 ? 'RULE' : 'RULES'}
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-black/[0.04] px-2.5 py-0.5 text-[10px] font-semibold text-[#86868B] shrink-0">
+                        0 RULES
+                      </span>
                     )}
                   </button>
                 ))
               )}
             </div>
           </ScrollArea>
-        </Card>
+        </div>
 
         {/* Right Column: Rule Assignment */}
-        <Card className="border-border/50 flex flex-col h-[calc(100vh-200px)]">
-          <CardHeader className="pb-3 border-b border-border/50 shrink-0">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Link2 className="h-4 w-4 text-muted-foreground" />
-              Assigned Keywords
-            </CardTitle>
-          </CardHeader>
-          <ScrollArea className="flex-1 bg-muted/20">
+        <div className="apple-card rounded-3xl border-black/[0.06] flex flex-col h-[650px] md:col-span-7 overflow-hidden shadow-sm">
+          <div className="border-b border-black/[0.05] bg-white/80 p-5">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-2.5 text-base font-bold text-[#1D1D1F] font-heading">
+                <Link2 className="h-4 w-4 text-[#0071E3]" />
+                Assigned Keywords
+              </span>
+              {selectedChat && (
+                <span className="font-mono text-xs font-semibold text-[#1D1D1F] truncate max-w-xs">
+                  Chat: {selectedChat.name || selectedChat.id}
+                </span>
+              )}
+            </div>
+          </div>
+          <ScrollArea className="flex-1 bg-black/[0.01]">
             {!selectedChat ? (
-              <div className="flex h-full items-center justify-center p-8 text-center text-sm text-muted-foreground">
-                Select a chat from the left to manage its keyword rules.
+              <div className="flex flex-col items-center justify-center h-full py-24 text-center">
+                <Link2 className="h-10 w-10 text-[#86868B] mb-3" />
+                <p className="text-sm font-semibold text-[#1D1D1F]">
+                  Select a chat from the left
+                </p>
+                <p className="text-xs text-[#86868B] mt-1">
+                  Choose a chat to assign or remove alert keywords.
+                </p>
               </div>
             ) : isLoadingRules ? (
-              <div className="flex h-full items-center justify-center p-8 text-center text-sm text-muted-foreground">
-                Loading rules…
+              <div className="flex h-full items-center justify-center p-8 text-center text-sm font-mono text-[#86868B]">
+                Syncing keyword rules...
               </div>
             ) : (
-              <div className="p-4 space-y-6">
+              <div className="p-6 space-y-8">
+                {/* Active Bindings Section */}
                 <div>
-                  <h3 className="mb-3 text-sm font-medium">Available Keywords</h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="text-xs font-bold text-[#0071E3] uppercase tracking-wider">
+                      Assigned Keywords ({activeKeywordIds.size})
+                    </h3>
+                    <span className="text-xs font-semibold text-[#86868B]">
+                      Click keyword to remove
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5 rounded-2xl border border-blue-200 bg-blue-50/40 p-5 min-h-[100px]">
                     {keywords
-                      .filter((k) => !activeKeywordIds.has(k.id))
+                      .filter((k) => activeKeywordIds.has(k.id))
                       .map((keyword) => (
-                        <Badge
+                        <span
                           key={keyword.id}
-                          variant="outline"
-                          className="cursor-pointer hover:bg-emerald-500 hover:text-white transition-colors"
-                          onClick={() => handleAssign(keyword.id)}
+                          onClick={() => handleRemove(keyword.id)}
+                          className="group inline-flex items-center gap-2 rounded-full border border-blue-200 bg-[#0071E3] px-4 py-2 text-xs font-bold text-white shadow-xs cursor-pointer transition-all hover:bg-red-600 hover:border-red-600"
                         >
-                          <Plus className="mr-1 h-3 w-3" />
-                          {keyword.text}
-                        </Badge>
+                          <span>{keyword.text}</span>
+                          <Trash2 className="h-3 w-3 text-white transition-colors" />
+                        </span>
                       ))}
-                    {keywords.filter((k) => !activeKeywordIds.has(k.id)).length === 0 && (
-                      <p className="text-xs text-muted-foreground italic">
-                        All keywords are currently assigned to this chat.
+                    {activeKeywordIds.size === 0 && (
+                      <p className="text-xs text-[#86868B] italic my-auto">
+                        No keywords assigned to this chat yet. Click an available keyword below to assign it.
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="border-t border-border/50 pt-6">
-                  <h3 className="mb-3 text-sm font-medium text-emerald-500">Currently Active</h3>
-                  <div className="flex flex-wrap gap-2">
+                {/* Available Keywords Section */}
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="text-xs font-bold text-[#86868B] uppercase tracking-wider">
+                      Available Keywords ({keywords.filter((k) => !activeKeywordIds.has(k.id)).length})
+                    </h3>
+                    <span className="text-xs font-semibold text-[#86868B]">
+                      Click to assign
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5 rounded-2xl border border-black/[0.06] bg-white/70 p-5 min-h-[100px]">
                     {keywords
-                      .filter((k) => activeKeywordIds.has(k.id))
+                      .filter((k) => !activeKeywordIds.has(k.id))
                       .map((keyword) => (
-                        <Badge
+                        <span
                           key={keyword.id}
-                          variant="default"
-                          className="bg-emerald-500/20 text-emerald-500 hover:bg-emerald-500/30 cursor-pointer pr-1"
-                          onClick={() => handleRemove(keyword.id)}
+                          onClick={() => handleAssign(keyword.id)}
+                          className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-xs font-semibold text-[#1D1D1F] cursor-pointer transition-all hover:bg-[#0071E3] hover:border-[#0071E3] hover:text-white hover:shadow-xs"
                         >
-                          {keyword.text}
-                          <div className="ml-2 rounded-full p-0.5 hover:bg-emerald-500/50">
-                            <Trash2 className="h-3 w-3" />
-                          </div>
-                        </Badge>
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>{keyword.text}</span>
+                        </span>
                       ))}
-                    {activeKeywordIds.size === 0 && (
-                      <p className="text-xs text-muted-foreground italic">
-                        No keywords assigned yet. Click an available keyword above to assign.
+                    {keywords.filter((k) => !activeKeywordIds.has(k.id)).length === 0 && (
+                      <p className="text-xs text-[#86868B] italic my-auto">
+                        All available keywords are currently assigned to this chat.
                       </p>
                     )}
                   </div>
@@ -206,7 +248,7 @@ export function RulesPage() {
               </div>
             )}
           </ScrollArea>
-        </Card>
+        </div>
       </div>
     </div>
   );

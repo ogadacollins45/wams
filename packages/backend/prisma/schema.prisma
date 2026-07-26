@@ -2,7 +2,7 @@
 // Models: Chat, Keyword, Rule, Match, Setting
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../../shared/src/generated/prisma"
 }
 

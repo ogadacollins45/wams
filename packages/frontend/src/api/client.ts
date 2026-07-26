@@ -141,6 +141,10 @@ export interface SettingsMap {
   notificationSound: boolean;
   autoReconnect: boolean;
   pollingIntervalMs: number;
+  soundType?: string;
+  soundName?: string;
+  soundDurationSec?: number;
+  customSoundFile?: string;
   [key: string]: any;
 }
 
@@ -152,5 +156,8 @@ export const updateSetting = (key: string, value: any) =>
 
 export const testMobileNotification = () =>
   api.post<{ success: boolean; message: string }>('/settings/test-notification').then((r) => r.data);
+
+export const uploadCustomSound = (base64Data: string, filename: string) =>
+  api.post<{ success: boolean; filename: string }>('/settings/sound/upload', { base64Data, filename }).then((r) => r.data);
 
 export default api;
