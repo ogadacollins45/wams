@@ -69,11 +69,12 @@ router.post('/test-notification', async (req: Request, res: Response) => {
   try {
     await sendMobileNotifications(
       'WA Monitor: Test Alert',
-      '🔔 Your mobile push notifications are working correctly! You will receive alerts here whenever a keyword match is detected.'
+      '🔔 Your mobile push notifications are working correctly! You will receive alerts here whenever a keyword match is detected.',
+      { forceTest: true }
     );
     res.json({ success: true, message: 'Test notification sent!' });
   } catch (err: any) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: err.message || 'Failed to send test notification' });
   }
 });
 

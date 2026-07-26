@@ -35,7 +35,8 @@ export function SettingsPage() {
   const handleSaveNtfy = async () => {
     try {
       await update('ntfyTopic', ntfyTopic.trim());
-      toast.success('ntfy.sh topic saved!');
+      await update('ntfyEnabled', true);
+      toast.success('ntfy.sh topic saved & enabled!');
     } catch {
       toast.error('Failed to save ntfy topic');
     }
@@ -45,7 +46,8 @@ export function SettingsPage() {
     try {
       await update('telegramBotToken', telegramBotToken.trim());
       await update('telegramChatId', telegramChatId.trim());
-      toast.success('Telegram Bot settings saved!');
+      await update('telegramEnabled', true);
+      toast.success('Telegram Bot settings saved & enabled!');
     } catch {
       toast.error('Failed to save Telegram settings');
     }
@@ -56,8 +58,8 @@ export function SettingsPage() {
       setIsTestingMobile(true);
       const res = await testMobileNotification();
       toast.success(res.message || 'Test notification sent to mobile!');
-    } catch {
-      toast.error('Failed to send test notification');
+    } catch (err: any) {
+      toast.error(err?.response?.data?.error || err.message || 'Failed to send test notification');
     } finally {
       setIsTestingMobile(false);
     }

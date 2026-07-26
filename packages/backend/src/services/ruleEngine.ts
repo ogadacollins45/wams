@@ -111,7 +111,12 @@ function checkMatch(text: string, keyword: string, isCaseSensitive: boolean, isW
 /**
  * Send real-time push alerts to user's mobile devices via configured channels
  */
-export async function sendMobileNotifications(title: string, body: string) {
+export async function sendMobileNotifications(
+  title: string,
+  body: string,
+  options: { forceTest?: boolean } = {}
+) {
+  const { forceTest = false } = options;
   try {
     const rows = await db.setting.findMany();
     const settings: Record<string, any> = {};
@@ -123,8 +128,10 @@ export async function sendMobileNotifications(title: string, body: string) {
       }
     }
 
+    let sentCount = 0;
+
     // 1. ntfy.sh push notification (Free iOS & Android App)
-    if (settings.ntfyEnabled && settings.ntfyTopic) {
+    if ((settings.ntfyEnabled !== false || forceTest) && settings.ntfyTopic) {
       try {
         const url = `https://ntfy.sh/${encodeURIComponent(String(settings.ntfyTopic).trim())}`;
         await fetch(url, {
@@ -137,13 +144,14 @@ export async function sendMobileNotifications(title: string, body: string) {
           body,
         });
         logger.info({ topic: settings.ntfyTopic }, 'Sent mobile push notification via ntfy.sh');
+        sentCount++;
       } catch (err) {
         logger.error({ error: err }, 'Failed to send ntfy.sh notification');
       }
     }
 
     // 2. Telegram Bot notification
-    if (settings.telegramEnabled && settings.telegramBotToken && settings.telegramChatId) {
+    if ((settings.telegramEnabled !== false || forceTest) && settings.telegramBotToken && settings.telegramChatId) {
       try {
         const token = String(settings.telegramBotToken).trim();
         const chatId = String(settings.telegramChatId).trim();
@@ -158,23 +166,30 @@ export async function sendMobileNotifications(title: string, body: string) {
           }),
         });
         logger.info('Sent mobile notification via Telegram');
+        sentCount++;
       } catch (err) {
         logger.error({ error: err }, 'Failed to send Telegram notification');
       }
     }
 
     // 3. WhatsApp Self-Alert ("Message Yourself" in WhatsApp)
-    if (settings.waSelfAlertEnabled && whatsappClient.status === 'connected' && whatsappClient.selfJid) {
+    if ((settings.waSelfAlertEnabled || forceTest) && whatsappClient.status === 'connected' && whatsappClient.selfJid) {
       try {
         const myJid = whatsappClient.selfJid;
         const alertText = `🚨 *WhatsApp Keyword Alert*\n*${title}*\n\n${body}`;
         await whatsappClient.sendTextMessage(myJid, alertText);
         logger.info('Sent mobile notification via WhatsApp Self-Alert');
+        sentCount++;
       } catch (err) {
         logger.error({ error: err }, 'Failed to send WhatsApp Self-Alert notification');
       }
     }
+
+    if (forceTest && sentCount === 0) {
+      throw new Error('No mobile notification topic or channel has been saved yet. Please enter your ntfy topic name and click "Save Topic" first.');
+    }
   } catch (err) {
     logger.error({ error: err }, 'Error checking mobile notification settings');
+    throw err;
   }
 }
