@@ -1,0 +1,80 @@
+// This is the Prisma schema for WhatsApp Monitor.
+// Models: Chat, Keyword, Rule, Match, Setting
+
+generator client {
+  provider = "prisma-client"
+  output   = "../../shared/src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// A WhatsApp chat or group. The id is the WhatsApp JID.
+model Chat {
+  id          String   @id // WhatsApp JID (e.g. 123456789@s.whatsapp.net)
+  name        String?
+  isGroup     Boolean  @default(false)
+  isMonitored Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  rules   Rule[]
+  matches Match[]
+}
+
+/// A keyword to search for in incoming messages.
+model Keyword {
+  id              String  @id @default(uuid())
+  text            String
+  isCaseSensitive Boolean @default(false)
+  isWholeWord     Boolean @default(false)
+  createdAt       DateTime @default(now())
+
+  rules   Rule[]
+  matches Match[]
+}
+
+/// A many-to-many join between Chat and Keyword.
+/// When a Rule exists, the Rule Engine will check messages
+/// arriving in that Chat for the associated Keyword.
+model Rule {
+  chatId    String
+  keywordId String
+
+  chat    Chat    @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  keyword Keyword @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@id([chatId, keywordId])
+}
+
+/// A record of a keyword match found in a message.
+model Match {
+  id          String   @id @default(uuid())
+  messageId   String   // WhatsApp message ID (for deduplication)
+  chatId      String
+  keywordId   String
+  timestamp   DateTime
+  messageBody String
+  senderName  String?
+  senderJid   String?
+  isArchived  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  chat    Chat    @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  keyword Keyword @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+
+  @@index([chatId])
+  @@index([keywordId])
+  @@index([timestamp])
+  @@index([messageId])
+}
+
+/// Key-value store for application settings.
+model Setting {
+  key       String   @id
+  value     String   // JSON-stringified value
+  updatedAt DateTime @updatedAt
+}

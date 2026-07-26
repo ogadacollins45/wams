@@ -1,0 +1,11 @@
+node_modules
+dist
+*.tsbuildinfo
+.env
+.env.local
+*.log
+*.db
+*.db-journal
+dev.db
+auth_store
+/generated/prisma
