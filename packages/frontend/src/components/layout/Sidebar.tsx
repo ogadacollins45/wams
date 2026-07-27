@@ -10,6 +10,7 @@ import {
   Settings,
   Activity,
   Terminal,
+  Info,
 } from 'lucide-react';
 import { useWhatsAppStatus } from '@/hooks/useWhatsAppStatus';
 
@@ -20,6 +21,7 @@ const navItems = [
   { to: '/rules', label: 'Rules', icon: Link2 },
   { to: '/matches', label: 'Alerts', icon: Bell },
   { to: '/settings', label: 'Settings', icon: Settings },
+  { to: '/about', label: 'About', icon: Info },
 ];
 
 export function Sidebar() {
