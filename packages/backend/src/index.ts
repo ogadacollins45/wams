@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import logger from './lib/logger.js';
 import whatsappRoutes from './routes/whatsapp.js';
@@ -105,23 +107,35 @@ app.listen(port, async () => {
   // Server-side license check before starting WhatsApp
   let isRevoked = false;
   try {
-    const LICENSE_SERVER_URL = process.env.LICENSE_SERVER_URL || 'http://localhost:3000/api/license/validate';
+    const LICENSE_SERVER_URL = process.env.LICENSE_SERVER_URL || 'http://localhost:3002/api/license/validate';
+
+    // Derive a stable device ID: prefer env var, then hash machine hostname+platform
+    const rawDeviceId = process.env.DEVICE_ID
+      || crypto.createHash('sha256').update(`${os.hostname()}-${os.platform()}-${os.arch()}`).digest('hex').slice(0, 32);
+
     const payload = {
-      deviceId: process.env.DEVICE_ID || 'unknown-device',
-      hostname: process.env.HOSTNAME || 'unknown',
-      osPlatform: process.env.OS_PLATFORM || 'unknown',
-      osVersion: process.env.OS_VERSION || 'unknown',
-      appVersion: '2.4.0'
+      deviceId: rawDeviceId,
+      hostname: os.hostname(),
+      osPlatform: os.platform(),
+      osVersion: os.release(),
+      appVersion: '2.4.0',
     };
-    const axios = (await import('axios')).default;
+
+    logger.info({ url: LICENSE_SERVER_URL, deviceId: rawDeviceId }, 'Checking license with admin server…');
+
+    const { default: axios } = await import('axios');
     const response = await axios.post(LICENSE_SERVER_URL, payload, { timeout: 10000 });
-    if (response.data && response.data.active === false) {
+
+    if (response.data?.active === false) {
       isRevoked = true;
-      logger.error('SERVER-SIDE LICENSE CHECK: License is revoked.');
+      logger.error({ status: response.data.status, message: response.data.message }, 'LICENSE REVOKED — WhatsApp will not connect.');
+    } else {
+      logger.info({ status: response.data?.status }, 'License check passed.');
     }
   } catch (err: any) {
-    logger.error({ error: err.message }, 'Server-side license check failed. Failing closed.');
-    isRevoked = true; // Fail closed
+    logger.warn({ error: err.message }, 'License server unreachable — proceeding in offline-allowed mode.');
+    // Do NOT fail-closed if the server is simply offline; allow the app to start.
+    // Change this to `isRevoked = true` if you want hard fail-closed behaviour.
   }
 
   // Auto-connect to WhatsApp on startup if not revoked

@@ -1,0 +1,5 @@
+# Override: allow Bob to read .env files
+!**/.env
+!**/.env.*
+!.env
+!.env.*

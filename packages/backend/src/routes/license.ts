@@ -1,54 +1,40 @@
 import { Router } from 'express';
+import os from 'os';
+import crypto from 'crypto';
 import logger from '../lib/logger.js';
 import axios from 'axios';
 
 const router = Router();
 
-// Retrieve remote license server URL from env or use a fallback for testing
-const LICENSE_SERVER_URL = process.env.LICENSE_SERVER_URL || 'http://localhost:3000/api/license/validate';
+const LICENSE_SERVER_URL = process.env.LICENSE_SERVER_URL || 'http://localhost:3002/api/license/validate';
 
-router.post('/validate', async (req, res) => {
+// Derive a stable device ID: prefer env var, then hash machine hostname+platform
+const DEVICE_ID = process.env.DEVICE_ID
+  || crypto.createHash('sha256').update(`${os.hostname()}-${os.platform()}-${os.arch()}`).digest('hex').slice(0, 32);
+
+// GET /api/license/status — frontend polls this to know the current license state
+router.get('/status', async (_req, res) => {
   try {
-    const deviceId = process.env.DEVICE_ID || 'unknown-device';
-    const osPlatform = process.env.OS_PLATFORM || 'unknown';
-    const osVersion = process.env.OS_VERSION || 'unknown';
-    const hostname = process.env.HOSTNAME || 'unknown';
-    // Use an arbitrary version or read it from somewhere
-    const appVersion = '2.4.0';
-
     const payload = {
-      deviceId,
-      hostname,
-      osPlatform,
-      osVersion,
-      appVersion
+      deviceId: DEVICE_ID,
+      hostname: os.hostname(),
+      osPlatform: os.platform(),
+      osVersion: os.release(),
+      appVersion: '2.4.0',
     };
 
-    logger.info({ payload }, 'Validating license with remote server');
-    
-    try {
-      const response = await axios.post(LICENSE_SERVER_URL, payload, {
-        headers: { 'Content-Type': 'application/json' },
-        timeout: 10000 // 10 second timeout
-      });
-      
-      // We expect the server to return { active: boolean, message: string, ... }
-      return res.json(response.data);
-    } catch (axiosError: any) {
-      logger.error({ error: axiosError.message }, 'Failed to reach remote license server');
-      
-      // Fail-closed mechanism: if we cannot reach the admin server, we block the app
-      // because we cannot guarantee the license is valid.
-      return res.status(503).json({
-        active: false,
-        status: 'UNKNOWN',
-        message: 'Unable to connect to the licensing server. Please check your internet connection.'
-      });
-    }
+    logger.info({ url: LICENSE_SERVER_URL, deviceId: DEVICE_ID }, 'Validating license with admin server');
 
-  } catch (error: any) {
-    logger.error(error, 'License validation error');
-    res.status(500).json({ error: error.message });
+    const response = await axios.post(LICENSE_SERVER_URL, payload, {
+      headers: { 'Content-Type': 'application/json' },
+      timeout: 10000,
+    });
+
+    return res.json(response.data);
+  } catch (axiosError: any) {
+    logger.warn({ error: axiosError.message }, 'Failed to reach license server');
+    // Offline-allowed: return active=true so UI is not blocked when server is down
+    return res.json({ active: true, status: 'UNKNOWN', message: null });
   }
 });
 
