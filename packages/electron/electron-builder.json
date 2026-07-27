@@ -8,11 +8,47 @@
   "files": [
     "main.js",
     "icon.png",
-    "package.json",
-    "../backend/dist/**/*",
-    "../backend/package.json",
-    "../frontend/dist/**/*",
-    "../shared/**/*"
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "../backend/dist",
+      "to": "backend/dist",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "../backend/package.json",
+      "to": "backend/package.json"
+    },
+    {
+      "from": "../backend/dev.db",
+      "to": "backend/dev.db"
+    },
+    {
+      "from": "../../node_modules",
+      "to": "backend/node_modules",
+      "filter": [
+        "**/*",
+        "!shared",
+        "!.bin",
+        "!.cache",
+        "!@types",
+        "!typescript",
+        "!electron",
+        "!electron-builder",
+        "!vite"
+      ]
+    },
+    {
+      "from": "../shared",
+      "to": "backend/node_modules/shared",
+      "filter": ["**/*", "!node_modules", "!src"]
+    },
+    {
+      "from": "../frontend/dist",
+      "to": "frontend/dist",
+      "filter": ["**/*"]
+    }
   ],
   "win": {
     "icon": "icon.png",

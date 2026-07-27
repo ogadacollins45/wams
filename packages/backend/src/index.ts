@@ -72,6 +72,8 @@ app.use('/api/events', eventsRoutes);
 
 // ── Serve Frontend Production Build (if available) ─────────────
 const possibleFrontendDirs = [
+  // When running as packaged Electron app — RESOURCES_PATH points to the extraResources dir on disk
+  ...(process.env.RESOURCES_PATH ? [path.join(process.env.RESOURCES_PATH, 'frontend/dist')] : []),
   path.resolve(__dirname, '../../frontend/dist'),
   path.resolve(__dirname, '../../../frontend/dist'),
 ];
@@ -85,9 +87,14 @@ if (frontendDist) {
   });
 }
 
+
 // ── Start server & connect WhatsApp ────────────────────────────
 app.listen(port, async () => {
   logger.info(`Server is running on http://localhost:${port}`);
+
+  // Verify database schema & seed tables before running services
+  const { verifyDatabaseSchema } = await import('./lib/db.js');
+  await verifyDatabaseSchema();
 
   // Initialize services
   initChatSync();

@@ -55,7 +55,12 @@ async function ensureBackendServer() {
     return;
   }
 
-  const backendEntry = path.resolve(__dirname, '../backend/dist/index.js');
+  // In production, extraResources are extracted to process.resourcesPath on disk (not in ASAR)
+  const isPackaged = app.isPackaged;
+  const backendEntry = isPackaged 
+    ? path.join(process.resourcesPath, 'backend/dist/index.js')
+    : path.resolve(__dirname, '../backend/dist/index.js');
+
   if (!fs.existsSync(backendEntry)) {
     console.error('[Electron] Cannot find compiled backend at:', backendEntry);
     return;
@@ -63,7 +68,14 @@ async function ensureBackendServer() {
 
   console.log('[Electron] Spawning embedded backend server:', backendEntry);
   backendProcess = spawn(process.execPath, [backendEntry], {
-    env: { ...process.env, PORT: '3001', NODE_ENV: 'production' },
+    env: { 
+      ...process.env, 
+      ELECTRON_RUN_AS_NODE: '1',
+      PORT: '3001', 
+      NODE_ENV: 'production',
+      USER_DATA_PATH: app.getPath('userData'),
+      RESOURCES_PATH: isPackaged ? process.resourcesPath : ''
+    },
     stdio: 'inherit'
   });
 
