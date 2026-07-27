@@ -9,16 +9,34 @@ interface LicenseGuardProps {
   children: ReactNode;
 }
 
-const POLL_INTERVAL_MS = 15_000; // re-check every 15 s (matches backend poller)
+export interface DeviceInfo {
+  deviceId?: string;
+  hostname?: string;
+  osPlatform?: string;
+  osVersion?: string;
+  appVersion?: string;
+}
+
+const POLL_INTERVAL_MS = 15_000;
 
 export function LicenseGuard({ children }: LicenseGuardProps) {
   const [status, setStatus] = useState<'checking' | 'active' | 'suspended' | 'revoked'>('checking');
   const [message, setMessage] = useState<string>('');
+  const [deviceInfo, setDeviceInfo] = useState<DeviceInfo>({});
 
-  const applyLicenseResult = useCallback((active: boolean, licStatus?: string, msg?: string | null) => {
-    if (!active || licStatus === 'REVOKED' || licStatus === 'SUSPENDED') {
-      setStatus(licStatus === 'SUSPENDED' ? 'suspended' : 'revoked');
-      setMessage(msg || 'Access has been disabled by the administrator.');
+  const applyLicenseResult = useCallback((r: LicenseResponse) => {
+    // Always capture device info whenever we get a response
+    setDeviceInfo({
+      deviceId:   r.deviceId,
+      hostname:   r.hostname,
+      osPlatform: r.osPlatform,
+      osVersion:  r.osVersion,
+      appVersion: r.appVersion,
+    });
+
+    if (!r.active || r.status === 'REVOKED' || r.status === 'SUSPENDED') {
+      setStatus(r.status === 'SUSPENDED' ? 'suspended' : 'revoked');
+      setMessage(r.message || 'Access has been disabled by the administrator.');
     } else {
       setStatus('active');
       setMessage('');
@@ -32,14 +50,14 @@ export function LicenseGuard({ children }: LicenseGuardProps) {
     const check = async () => {
       try {
         const response: LicenseResponse = await validateLicense();
-        applyLicenseResult(response.active, response.status, response.message);
+        applyLicenseResult(response);
       } catch {
         // Server unreachable — keep current state, don't lock out
       }
       timer = setTimeout(check, POLL_INTERVAL_MS);
     };
 
-    check(); // immediate first check
+    check();
     return () => clearTimeout(timer);
   }, [applyLicenseResult]);
 
@@ -47,7 +65,7 @@ export function LicenseGuard({ children }: LicenseGuardProps) {
   useEffect(() => {
     return sseClient.subscribe((type, payload) => {
       if (type === 'license_status') {
-        applyLicenseResult(payload?.active, payload?.status, payload?.message);
+        applyLicenseResult(payload as LicenseResponse);
       }
     });
   }, [applyLicenseResult]);
@@ -57,6 +75,7 @@ export function LicenseGuard({ children }: LicenseGuardProps) {
       <LockScreen
         message={message}
         suspended={status === 'suspended'}
+        deviceInfo={deviceInfo}
       />
     );
   }

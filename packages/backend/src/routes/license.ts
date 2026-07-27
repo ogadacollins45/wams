@@ -12,26 +12,27 @@ const LICENSE_SERVER_URL = process.env.LICENSE_SERVER_URL || 'http://localhost:3
 // GET /api/license/status
 // Called by the frontend LicenseGuard every 15 s.
 router.get('/status', async (_req, res) => {
-  try {
-    const payload = {
-      deviceId: DEVICE_ID,
-      hostname: os.hostname(),
-      osPlatform: os.platform(),
-      osVersion: os.release(),
-      appVersion: '2.4.0',
-    };
+  const deviceInfo = {
+    deviceId:   DEVICE_ID,
+    hostname:   os.hostname(),
+    osPlatform: os.platform(),
+    osVersion:  os.release(),
+    appVersion: '2.4.0',
+  };
 
-    const response = await axios.post(LICENSE_SERVER_URL, payload, {
+  try {
+    const response = await axios.post(LICENSE_SERVER_URL, deviceInfo, {
       headers: { 'Content-Type': 'application/json' },
       timeout: 10_000,
     });
 
     logger.debug({ status: response.data?.status, deviceId: DEVICE_ID }, 'Frontend license status served');
-    return res.json(response.data);
+    // Merge admin-server response with local device info so the frontend always
+    // has the full picture (deviceId, hostname, OS, version) even on first load.
+    return res.json({ ...deviceInfo, ...response.data });
   } catch (axiosError: any) {
     logger.warn({ error: axiosError.message }, 'License status: admin server unreachable');
-    // Offline-allowed: keep the frontend running when admin server is down
-    return res.json({ active: true, status: 'UNKNOWN', message: null });
+    return res.json({ active: true, status: 'UNKNOWN', message: null, ...deviceInfo });
   }
 });
 

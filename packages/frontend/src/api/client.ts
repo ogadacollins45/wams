@@ -10,8 +10,12 @@ const api = axios.create({
 export interface LicenseResponse {
   active: boolean;
   status: string;
-  message?: string;
+  message?: string | null;
   deviceId?: string;
+  hostname?: string;
+  osPlatform?: string;
+  osVersion?: string;
+  appVersion?: string;
 }
 
 export const validateLicense = () =>
