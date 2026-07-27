@@ -15,7 +15,7 @@ export interface LicenseResponse {
 }
 
 export const validateLicense = () =>
-  api.post<LicenseResponse>('/license/validate').then((r) => r.data);
+  api.get<LicenseResponse>('/license/status').then((r) => r.data);
 
 // ── WhatsApp ──────────────────────────────────────────────────
 

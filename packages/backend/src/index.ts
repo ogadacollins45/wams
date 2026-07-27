@@ -3,7 +3,6 @@ import cors from 'cors';
 import path from 'path';
 import fs from 'fs';
 import os from 'os';
-import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import logger from './lib/logger.js';
 import whatsappRoutes from './routes/whatsapp.js';
@@ -17,6 +16,7 @@ import licenseRoutes from './routes/license.js';
 import { whatsappClient } from './services/whatsapp.js';
 import { initChatSync } from './services/chatSync.js';
 import { initRuleEngine } from './services/ruleEngine.js';
+import { startLicensePoller, DEVICE_ID } from './services/licensePoller.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -104,48 +104,45 @@ app.listen(port, async () => {
   initChatSync();
   initRuleEngine();
 
-  // Server-side license check before starting WhatsApp
-  let isRevoked = false;
-  try {
+  // ── Startup license check ─────────────────────────────────────
+  // Do one synchronous check before connecting WhatsApp so a revoked device
+  // never opens a socket.  The continuous poller then takes over for live changes.
+  {
     const LICENSE_SERVER_URL = process.env.LICENSE_SERVER_URL || 'http://localhost:3002/api/license/validate';
-
-    // Derive a stable device ID: prefer env var, then hash machine hostname+platform
-    const rawDeviceId = process.env.DEVICE_ID
-      || crypto.createHash('sha256').update(`${os.hostname()}-${os.platform()}-${os.arch()}`).digest('hex').slice(0, 32);
-
+    const { default: axios } = await import('axios');
     const payload = {
-      deviceId: rawDeviceId,
+      deviceId: DEVICE_ID,
       hostname: os.hostname(),
       osPlatform: os.platform(),
       osVersion: os.release(),
       appVersion: '2.4.0',
     };
 
-    logger.info({ url: LICENSE_SERVER_URL, deviceId: rawDeviceId }, 'Checking license with admin server…');
-
-    const { default: axios } = await import('axios');
-    const response = await axios.post(LICENSE_SERVER_URL, payload, { timeout: 10000 });
-
-    if (response.data?.active === false) {
-      isRevoked = true;
-      logger.error({ status: response.data.status, message: response.data.message }, 'LICENSE REVOKED — WhatsApp will not connect.');
-    } else {
-      logger.info({ status: response.data?.status }, 'License check passed.');
-    }
-  } catch (err: any) {
-    logger.warn({ error: err.message }, 'License server unreachable — proceeding in offline-allowed mode.');
-    // Do NOT fail-closed if the server is simply offline; allow the app to start.
-    // Change this to `isRevoked = true` if you want hard fail-closed behaviour.
-  }
-
-  // Auto-connect to WhatsApp on startup if not revoked
-  if (!isRevoked) {
+    let allowConnect = true;
     try {
-      await whatsappClient.connect();
-    } catch (err) {
-      logger.error(err, 'Failed to connect to WhatsApp on startup');
+      logger.info({ deviceId: DEVICE_ID }, 'Initial license check before connecting WhatsApp…');
+      const response = await axios.post(LICENSE_SERVER_URL, payload, { timeout: 10_000 });
+      const active: boolean = response.data?.active ?? true;
+      const status: string = response.data?.status ?? 'UNKNOWN';
+      if (!active) {
+        logger.error({ status, message: response.data?.message }, 'License not active — WhatsApp will not connect.');
+        allowConnect = false;
+      } else {
+        logger.info({ status }, 'License check passed.');
+      }
+    } catch (err: any) {
+      logger.warn({ error: err.message }, 'License server unreachable on startup — connecting WhatsApp anyway.');
     }
-  } else {
-    logger.warn('WhatsApp auto-connect aborted due to revoked license.');
+
+    if (allowConnect) {
+      try {
+        await whatsappClient.connect();
+      } catch (err) {
+        logger.error(err, 'Failed to connect to WhatsApp on startup');
+      }
+    }
   }
+
+  // Start the continuous poller for live suspend/revoke/resume detection
+  startLicensePoller();
 });

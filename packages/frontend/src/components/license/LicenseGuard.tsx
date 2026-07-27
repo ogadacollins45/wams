@@ -1,40 +1,64 @@
-import { useState, useEffect, ReactNode } from 'react';
-import { validateLicense, LicenseResponse } from '@/api/client';
+import { useState, useEffect, useCallback } from 'react';
+import type { ReactNode } from 'react';
+import { validateLicense } from '@/api/client';
+import type { LicenseResponse } from '@/api/client';
+import { sseClient } from '@/hooks/useSSE';
 import { LockScreen } from './LockScreen';
 
 interface LicenseGuardProps {
   children: ReactNode;
 }
 
+const POLL_INTERVAL_MS = 15_000; // re-check every 15 s (matches backend poller)
+
 export function LicenseGuard({ children }: LicenseGuardProps) {
-  const [status, setStatus] = useState<'checking' | 'active' | 'revoked'>('checking');
+  const [status, setStatus] = useState<'checking' | 'active' | 'suspended' | 'revoked'>('checking');
   const [message, setMessage] = useState<string>('');
 
-  useEffect(() => {
-    const checkLicense = async () => {
-      try {
-        const response: LicenseResponse = await validateLicense();
-        
-        if (response.active === false) {
-          setStatus('revoked');
-          setMessage(response.message || 'Access revoked by administrator.');
-        } else {
-          setStatus('active');
-        }
-      } catch (error) {
-        // Fail-closed: if the server is unreachable or errors out, we block.
-        setStatus('revoked');
-        setMessage('Unable to verify license with the server. Please check your internet connection.');
-      }
-    };
-
-    checkLicense();
+  const applyLicenseResult = useCallback((active: boolean, licStatus?: string, msg?: string | null) => {
+    if (!active || licStatus === 'REVOKED' || licStatus === 'SUSPENDED') {
+      setStatus(licStatus === 'SUSPENDED' ? 'suspended' : 'revoked');
+      setMessage(msg || 'Access has been disabled by the administrator.');
+    } else {
+      setStatus('active');
+      setMessage('');
+    }
   }, []);
 
-  // While checking, we just render the children.
-  // The SplashIntro runs for ~3.4 seconds anyway, so this check will happen silently in the background.
-  if (status === 'revoked') {
-    return <LockScreen message={message} />;
+  // ── Periodic HTTP poll ──────────────────────────────────────
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+
+    const check = async () => {
+      try {
+        const response: LicenseResponse = await validateLicense();
+        applyLicenseResult(response.active, response.status, response.message);
+      } catch {
+        // Server unreachable — keep current state, don't lock out
+      }
+      timer = setTimeout(check, POLL_INTERVAL_MS);
+    };
+
+    check(); // immediate first check
+    return () => clearTimeout(timer);
+  }, [applyLicenseResult]);
+
+  // ── SSE push: instant reaction when admin changes status ────
+  useEffect(() => {
+    return sseClient.subscribe((type, payload) => {
+      if (type === 'license_status') {
+        applyLicenseResult(payload?.active, payload?.status, payload?.message);
+      }
+    });
+  }, [applyLicenseResult]);
+
+  if (status === 'revoked' || status === 'suspended') {
+    return (
+      <LockScreen
+        message={message}
+        suspended={status === 'suspended'}
+      />
+    );
   }
 
   return <>{children}</>;

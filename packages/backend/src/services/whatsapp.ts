@@ -47,6 +47,7 @@ class WhatsAppClient extends EventEmitter {
   private _qrCode: string | null = null;
   private reconnectAttempts = 0;
   private maxReconnectAttempts = 10;
+  private _suspended = false;
 
   get status(): WhatsAppStatus {
     return this._status;
@@ -106,6 +107,7 @@ class WhatsAppClient extends EventEmitter {
 
         if (type !== 'notify') continue; // only evaluate rules on real-time messages
         if (msg.key.fromMe) continue; // ignore own messages for keyword matching
+        if (this._suspended) continue; // license suspended — drop incoming messages
 
         const normalized = this.normalizeMessage(msg);
         if (normalized) {
@@ -130,6 +132,31 @@ class WhatsAppClient extends EventEmitter {
   }
 
   /**
+   * Suspend message processing without destroying the session.
+   * The socket stays connected but all incoming messages are dropped.
+   */
+  suspend(): void {
+    if (this._suspended) return;
+    this._suspended = true;
+    logger.warn('WhatsApp client SUSPENDED (license)');
+    this.notifyStatus();
+  }
+
+  /**
+   * Resume from a previous suspend().
+   */
+  resume(): void {
+    if (!this._suspended) return;
+    this._suspended = false;
+    logger.info('WhatsApp client RESUMED (license restored)');
+    // If the socket dropped while suspended, reconnect now
+    if (this._status === 'disconnected') {
+      this.connect().catch((err) => logger.error(err, 'Failed to reconnect after resume'));
+    }
+    this.notifyStatus();
+  }
+
+  /**
    * Gracefully disconnect from WhatsApp.
    */
   async disconnect(): Promise<void> {
@@ -140,6 +167,7 @@ class WhatsAppClient extends EventEmitter {
     }
     this._status = 'disconnected';
     this._qrCode = null;
+    this._suspended = false;
     this.notifyStatus();
     logger.info('WhatsApp client disconnected');
   }
@@ -171,9 +199,13 @@ class WhatsAppClient extends EventEmitter {
     }
   }
 
+  get suspended(): boolean {
+    return this._suspended;
+  }
+
   private notifyStatus(): void {
     this.emit('status', this._status);
-    sse.broadcast('status', { status: this._status, qrCode: this._qrCode });
+    sse.broadcast('status', { status: this._status, qrCode: this._qrCode, suspended: this._suspended });
   }
 
   private handleConnectionUpdate(update: Partial<ConnectionState>): void {
