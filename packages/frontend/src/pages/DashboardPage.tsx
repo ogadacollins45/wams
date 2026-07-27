@@ -7,7 +7,6 @@ import {
   MessageSquare,
   Key,
   Bell,
-  Radio,
   ShieldCheck,
   Zap,
 } from 'lucide-react';
@@ -25,50 +24,42 @@ export function DashboardPage() {
   const isConnectedOnline = isOnline && status === 'connected';
 
   return (
-    <div className="space-y-8">
-      {/* Hero Apple Light Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-black/[0.06] bg-white/90 p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-2xl">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[#0071E3]/[0.05] blur-3xl" />
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {isConnectedOnline ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-2xs">
-                  <Radio className="h-3.5 w-3.5 text-[#34C759] animate-pulse-live" />
-                  Live Monitoring • Active
-                </span>
-              ) : !isOnline ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-600 shadow-2xs">
-                  <Radio className="h-3.5 w-3.5 text-[#86868B]" />
-                  Offline • No Internet
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 shadow-2xs">
-                  <Radio className="h-3.5 w-3.5 text-[#FF9500]" />
-                  Monitoring Standby • {status === 'qr' ? 'Awaiting QR Scan' : 'Disconnected'}
-                </span>
-              )}
-              <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-[#0071E3]">
-                Control Center
-              </span>
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#1D1D1F] font-heading">
-              WhatsApp Alert Dashboard
-            </h2>
-            <p className="max-w-xl text-sm text-[#86868B] leading-relaxed">
-              Real-time keyword monitoring and instant mobile push notifications across your WhatsApp chats.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-black/[0.08] bg-white px-4 py-2 text-xs font-semibold text-[#1D1D1F] shadow-2xs">
-              System Ready
+    <div className="max-w-6xl mx-auto space-y-6 pb-12">
+      {/* --- Minimal Windows Settings-Style Header --- */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200/80 pb-5">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 font-heading">
+            Dashboard
+          </h1>
+          <p className="text-xs text-zinc-500 mt-1">
+            System overview and real-time WhatsApp alert monitoring.
+          </p>
+        </div>
+
+        {/* Minimal connection badge */}
+        <div className="flex items-center gap-2">
+          {isConnectedOnline ? (
+            <span className="inline-flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              Connected
             </span>
-          </div>
+          ) : !isOnline ? (
+            <span className="inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-zinc-100 px-3 py-1.5 text-xs font-medium text-zinc-600">
+              <span className="h-2 w-2 rounded-full bg-zinc-400" />
+              Offline
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700">
+              <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+              {status === 'qr' ? 'Awaiting QR Scan' : 'Standby'}
+            </span>
+          )}
         </div>
       </div>
 
-      {/* Main Grid: QR & Stats */}
+      {/* --- Main Content Grid --- */}
       <div className="grid gap-6 md:grid-cols-12">
+        {/* QR Code / Connection Box */}
         <div className="md:col-span-6">
           <QRCodeDisplay
             status={status}
@@ -79,145 +70,146 @@ export function DashboardPage() {
           />
         </div>
 
+        {/* Structured Windows Settings-Style Metric Cards */}
         <div className="grid gap-4 md:col-span-6">
-          {/* Target Chats Card */}
-          <div className="apple-card apple-card-hover rounded-3xl p-6">
+          {/* Monitored Chats Card */}
+          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs transition-colors hover:border-zinc-300">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 border border-blue-200/80 text-[#0071E3]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-blue-50 border border-blue-200/80 text-[#0078D4]">
                   <MessageSquare className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#86868B] uppercase tracking-wider">
+                  <p className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
                     Monitored Chats
                   </p>
-                  <p className="text-3xl font-extrabold font-heading text-[#1D1D1F]">
+                  <p className="text-2xl font-bold font-heading text-zinc-900 mt-0.5">
                     {monitoredCount}{' '}
-                    <span className="text-xs font-normal text-[#86868B]">
+                    <span className="text-xs font-normal text-zinc-500">
                       / {chats.length} total
                     </span>
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-[#0071E3]">
-                ACTIVE
+              <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-semibold text-zinc-700">
+                Active
               </span>
             </div>
           </div>
 
-          {/* Keywords Card */}
-          <div className="apple-card apple-card-hover rounded-3xl p-6">
+          {/* Active Keywords Card */}
+          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs transition-colors hover:border-zinc-300">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 border border-indigo-200/80 text-[#5E5CE6]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-indigo-50 border border-indigo-200/80 text-indigo-600">
                   <Key className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#86868B] uppercase tracking-wider">
+                  <p className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
                     Active Keywords
                   </p>
-                  <p className="text-3xl font-extrabold font-heading text-[#1D1D1F]">
+                  <p className="text-2xl font-bold font-heading text-zinc-900 mt-0.5">
                     {keywords.length}{' '}
-                    <span className="text-xs font-normal text-[#86868B]">
-                      keywords
+                    <span className="text-xs font-normal text-zinc-500">
+                      rules
                     </span>
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-bold text-[#5E5CE6]">
-                SYNCED
+              <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-semibold text-zinc-700">
+                Synced
               </span>
             </div>
           </div>
 
-          {/* Intercepted Matches Card */}
-          <div className="apple-card apple-card-hover rounded-3xl p-6">
+          {/* Matched Messages Card */}
+          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs transition-colors hover:border-zinc-300">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 border border-amber-200/80 text-[#FF9500]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-amber-50 border border-amber-200/80 text-amber-600">
                   <Bell className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#86868B] uppercase tracking-wider">
+                  <p className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
                     Matched Messages
                   </p>
-                  <p className="text-3xl font-extrabold font-heading text-[#1D1D1F]">
+                  <p className="text-2xl font-bold font-heading text-zinc-900 mt-0.5">
                     {matches.length}{' '}
-                    <span className="text-xs font-normal text-[#86868B]">
-                      alerts found
+                    <span className="text-xs font-normal text-zinc-500">
+                      alerts
                     </span>
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-[#FF9500]">
-                LOGS
+              <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-semibold text-zinc-700">
+                Logs
               </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Live Intercept Stream */}
-      <div className="apple-card rounded-3xl p-6">
-        <div className="flex items-center justify-between border-b border-black/[0.06] pb-4 mb-4">
+      {/* --- Windows Settings-Style Recent Alerts Box --- */}
+      <div className="rounded-lg border border-zinc-200 bg-white p-6 shadow-xs">
+        <div className="flex items-center justify-between border-b border-zinc-200/80 pb-4 mb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-200">
-              <Zap className="h-4 w-4 text-[#34C759]" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-zinc-100 border border-zinc-200">
+              <Zap className="h-4 w-4 text-emerald-600" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#1D1D1F] font-heading">
+              <h3 className="text-sm font-semibold text-zinc-900 font-heading">
                 Recent Keyword Alerts
               </h3>
-              <p className="text-xs text-[#86868B]">
-                Recent messages that matched your keywords in real time
+              <p className="text-xs text-zinc-500">
+                Messages matching your keyword rules
               </p>
             </div>
           </div>
           <Link
             to="/matches"
-            className="text-xs font-semibold text-[#0071E3] hover:text-[#0A84FF] transition-colors"
+            className="text-xs font-medium text-[#0078D4] hover:underline"
           >
-            VIEW ALL ({matches.length}) &rarr;
+            View All ({matches.length})
           </Link>
         </div>
 
         {recentMatches.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12 text-center">
-            <ShieldCheck className="h-10 w-10 text-slate-300 mb-3" />
-            <p className="text-sm font-semibold text-[#1D1D1F]">
+          <div className="flex flex-col items-center justify-center py-10 text-center">
+            <ShieldCheck className="h-9 w-9 text-zinc-300 mb-2.5" />
+            <p className="text-sm font-medium text-zinc-800">
               No keyword alerts yet
             </p>
-            <p className="text-xs text-[#86868B] mt-1 max-w-sm">
-              Enable monitoring on your WhatsApp chats and define keywords to start receiving instant alerts.
+            <p className="text-xs text-zinc-500 mt-1 max-w-sm">
+              Enable monitoring on your WhatsApp chats and define keywords to start receiving alerts.
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {recentMatches.map((match) => (
               <div
                 key={match.id}
-                className="group flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-black/[0.05] bg-white/70 p-4 transition-all hover:bg-white hover:border-blue-200 hover:shadow-md"
+                className="group flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-md border border-zinc-200 bg-zinc-50/50 p-4 transition-colors hover:bg-white hover:border-zinc-300"
               >
-                <div className="flex-1 min-w-0 space-y-2">
+                <div className="flex-1 min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-[#1D1D1F]">
+                    <span className="text-sm font-semibold text-zinc-900">
                       {match.senderName || 'Unknown Sender'}
                     </span>
                     {match.chat.name && (
-                      <span className="rounded-full bg-black/[0.04] px-2.5 py-0.5 text-xs font-medium text-[#1D1D1F]">
+                      <span className="rounded-md bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-800">
                         in {match.chat.name}
                       </span>
                     )}
-                    <span className="font-mono text-xs text-[#86868B]">
+                    <span className="font-mono text-xs text-zinc-500">
                       • {new Date(match.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
-                  <div className="rounded-xl border border-black/[0.05] bg-black/[0.02] px-3.5 py-2.5 font-mono text-xs text-[#1D1D1F]">
+                  <div className="rounded-md border border-zinc-200/80 bg-white px-3 py-2 font-mono text-xs text-zinc-800">
                     {match.messageBody}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 shadow-2xs">
+                  <span className="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">
                     KEYWORD: {match.keyword.text}
                   </span>
                 </div>
