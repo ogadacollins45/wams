@@ -11,6 +11,7 @@ import rulesRoutes from './routes/rules.js';
 import matchesRoutes from './routes/matches.js';
 import settingsRoutes from './routes/settings.js';
 import eventsRoutes from './routes/events.js';
+import licenseRoutes from './routes/license.js';
 import { whatsappClient } from './services/whatsapp.js';
 import { initChatSync } from './services/chatSync.js';
 import { initRuleEngine } from './services/ruleEngine.js';
@@ -69,6 +70,7 @@ app.use('/api/rules', rulesRoutes);
 app.use('/api/matches', matchesRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/license', licenseRoutes);
 
 // ── Serve Frontend Production Build (if available) ─────────────
 const possibleFrontendDirs = [
@@ -100,10 +102,36 @@ app.listen(port, async () => {
   initChatSync();
   initRuleEngine();
 
-  // Auto-connect to WhatsApp on startup
+  // Server-side license check before starting WhatsApp
+  let isRevoked = false;
   try {
-    await whatsappClient.connect();
-  } catch (err) {
-    logger.error(err, 'Failed to connect to WhatsApp on startup');
+    const LICENSE_SERVER_URL = process.env.LICENSE_SERVER_URL || 'http://localhost:3000/api/license/validate';
+    const payload = {
+      deviceId: process.env.DEVICE_ID || 'unknown-device',
+      hostname: process.env.HOSTNAME || 'unknown',
+      osPlatform: process.env.OS_PLATFORM || 'unknown',
+      osVersion: process.env.OS_VERSION || 'unknown',
+      appVersion: '2.4.0'
+    };
+    const axios = (await import('axios')).default;
+    const response = await axios.post(LICENSE_SERVER_URL, payload, { timeout: 10000 });
+    if (response.data && response.data.active === false) {
+      isRevoked = true;
+      logger.error('SERVER-SIDE LICENSE CHECK: License is revoked.');
+    }
+  } catch (err: any) {
+    logger.error({ error: err.message }, 'Server-side license check failed. Failing closed.');
+    isRevoked = true; // Fail closed
+  }
+
+  // Auto-connect to WhatsApp on startup if not revoked
+  if (!isRevoked) {
+    try {
+      await whatsappClient.connect();
+    } catch (err) {
+      logger.error(err, 'Failed to connect to WhatsApp on startup');
+    }
+  } else {
+    logger.warn('WhatsApp auto-connect aborted due to revoked license.');
   }
 });

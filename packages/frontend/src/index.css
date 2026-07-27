@@ -50,6 +50,10 @@
   body {
     @apply bg-[#FBFBFD] text-[#1D1D1F] font-sans antialiased selection:bg-[#0071E3]/20 selection:text-[#0071E3];
   }
+  .theme-spotify body {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+  }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
     letter-spacing: -0.025em;
@@ -60,6 +64,65 @@
 }
 
 @layer utilities {
+  /* Spotify Studio Dark Design System */
+  .spotify-shell {
+    background-color: #000000;
+    color: #FFFFFF;
+  }
+  .spotify-island {
+    background-color: #121212;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .spotify-card {
+    background-color: #181818;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .spotify-card:hover {
+    background-color: #242424;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .spotify-pill-active {
+    background-color: #1ED760;
+    color: #000000;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  .spotify-pill-inactive {
+    background-color: #242424;
+    color: #FFFFFF;
+    font-weight: 500;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    transition: background-color 0.2s ease;
+  }
+  .spotify-pill-inactive:hover {
+    background-color: #2A2A2A;
+  }
+  .spotify-btn-green {
+    background-color: #1ED760;
+    color: #000000;
+    font-weight: 700;
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(30, 215, 96, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .spotify-btn-green:hover {
+    background-color: #1DB954;
+    transform: scale(1.03);
+  }
+  .spotify-text-sub {
+    color: #B3B3B3;
+  }
+  .spotify-text-muted {
+    color: #7A7A7A;
+  }
+
   .apple-mesh-bg {
     background: 
       radial-gradient(circle at 15% 15%, rgba(0, 113, 227, 0.05) 0%, transparent 40%),
@@ -105,6 +168,82 @@
     background-color: rgba(0, 0, 0, 0.07);
     color: #000000;
   }
+
+  /* Spotify Theme Universal Class Overrides */
+  .theme-spotify .apple-card,
+  .theme-spotify .glass-card,
+  .theme-spotify .apple-glass {
+    background: #181818 !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+    color: #FFFFFF !important;
+  }
+  .theme-spotify .apple-card-hover:hover,
+  .theme-spotify .glass-card-hover:hover {
+    background: #242424 !important;
+    border-color: rgba(30, 215, 96, 0.3) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+    transform: translateY(-2px);
+  }
+  .theme-spotify [class*="text-[#1D1D1F]"] {
+    color: #FFFFFF !important;
+  }
+  .theme-spotify [class*="text-[#86868B]"] {
+    color: #B3B3B3 !important;
+  }
+  .theme-spotify [class*="border-black"] {
+    border-color: rgba(255, 255, 255, 0.07) !important;
+  }
+  .theme-spotify [class*="bg-white/"] {
+    background-color: rgba(24, 24, 24, 0.8) !important;
+  }
+  /* Override any whitish/pastel backgrounds in Spotify Studio Dark Theme */
+  .theme-spotify [class*="bg-blue-50"],
+  .theme-spotify [class*="bg-blue-100"],
+  .theme-spotify [class*="bg-emerald-50"],
+  .theme-spotify [class*="bg-emerald-100"],
+  .theme-spotify [class*="bg-indigo-50"],
+  .theme-spotify [class*="bg-indigo-100"],
+  .theme-spotify [class*="bg-amber-50"],
+  .theme-spotify [class*="bg-amber-100"],
+  .theme-spotify [class*="bg-zinc-50"],
+  .theme-spotify [class*="bg-zinc-100"],
+  .theme-spotify [class*="bg-slate-50"],
+  .theme-spotify [class*="bg-gray-50"],
+  .theme-spotify [class*="bg-black/"] {
+    background-color: #181818 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+  }
+  .theme-spotify [class*="bg-blue-50/50"],
+  .theme-spotify [class*="bg-blue-50/30"],
+  .theme-spotify [class*="bg-blue-50/40"] {
+    background-color: #1c241e !important;
+    border-color: rgba(30, 215, 96, 0.3) !important;
+    color: #FFFFFF !important;
+  }
+  .theme-spotify [class*="text-[#0071E3]"],
+  .theme-spotify [class*="text-[#0078D4]"],
+  .theme-spotify [class*="text-[#5E5CE6]"] {
+    color: #1ED760 !important;
+  }
+  .theme-spotify [class*="border-blue-"],
+  .theme-spotify [class*="border-indigo-"],
+  .theme-spotify [class*="border-emerald-"],
+  .theme-spotify [class*="border-amber-"] {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .theme-spotify [class*="bg-white"] {
+    background-color: #181818 !important;
+    color: #FFFFFF !important;
+  }
+  .theme-spotify input,
+  .theme-spotify textarea,
+  .theme-spotify select {
+    background-color: #242424 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+  }
   .glow-blue {
     box-shadow: 0 8px 25px -4px rgba(0, 113, 227, 0.35);
   }
@@ -132,6 +271,10 @@
   @keyframes gentle-logo {
     0% { transform: scale(0.88) translateY(14px); opacity: 0; }
     100% { transform: scale(1) translateY(0px); opacity: 1; }
+  }
+  @keyframes mild-fade {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
   }
   @keyframes logo-sonar-ring {
     0% { transform: scale(1); opacity: 0.55; }

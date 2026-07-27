@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { Bell, ShieldAlert, RefreshCw, Trash2, Smartphone, Send, Volume2, Play, Upload, Clock, Check } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { ThemeSwitcherCard } from '@/components/theming/ThemeSwitcherCard';
 
 export function SettingsPage() {
   const { settings, isLoading, update } = useSettings();
@@ -154,6 +155,8 @@ export function SettingsPage() {
       </div>
 
       <div className="space-y-6">
+        <ThemeSwitcherCard />
+
         {/* Module 1: Mobile Phone Push Notifications Card */}
         <div className="apple-card rounded-3xl border-black/[0.06] p-6 space-y-6 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/[0.05] pb-5">
@@ -183,16 +186,16 @@ export function SettingsPage() {
 
           <div className="space-y-6">
             {/* 1. ntfy.sh (Recommended Free Option) */}
-            <div className="space-y-4 rounded-2xl border border-blue-200 bg-blue-50/40 p-5">
+            <div className="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900 text-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <div className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <div className="text-sm font-bold text-white flex items-center gap-2">
                     <span>Free Push Gateway via ntfy.sh</span>
-                    <span className="text-[10px] font-bold bg-[#0071E3] text-white px-2.5 py-0.5 rounded-full shadow-2xs">
+                    <span className="text-[10px] font-bold bg-[#1ED760] text-black px-2.5 py-0.5 rounded-full shadow-2xs">
                       RECOMMENDED
                     </span>
                   </div>
-                  <div className="text-xs text-[#86868B] leading-relaxed">
+                  <div className="text-xs text-zinc-300 leading-relaxed">
                     1. Install the free <strong>ntfy</strong> app on your iOS or Android device.<br />
                     2. Subscribe to any unique Topic Name below in the app.<br />
                     3. Enable this toggle to receive instant push alerts on your mobile device.

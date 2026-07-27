@@ -5,6 +5,18 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+// ── License ───────────────────────────────────────────────────
+
+export interface LicenseResponse {
+  active: boolean;
+  status: string;
+  message?: string;
+  deviceId?: string;
+}
+
+export const validateLicense = () =>
+  api.post<LicenseResponse>('/license/validate').then((r) => r.data);
+
 // ── WhatsApp ──────────────────────────────────────────────────
 
 export interface WhatsAppStatusResponse {

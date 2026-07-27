@@ -157,26 +157,16 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
         </button>
       </div>
 
-      {/* --- Center Hero: Minimalistic, Bouncy, Pro Creative Ad-Like --- */}
+      {/* --- Center Hero: Still Logo with Mild Opacity Fade --- */}
       <div className="z-20 flex flex-col items-center justify-center text-center my-auto">
-        {/* Slow, Gentle WAMS Logo with Emerald Glow & Network Sonar Rings */}
-        <div className="relative mb-8 flex items-center justify-center animate-[gentle-logo_2.2s_cubic-bezier(0.16,1,0.3,1)_forwards]">
-          {/* --- Slow, Gentle Round Network Sonar Rings Dissolving Outwards --- */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="absolute h-36 w-36 sm:h-40 sm:w-40 rounded-full border border-emerald-400/40 animate-[logo-sonar-ring_3.6s_cubic-bezier(0,0,0.2,1)_infinite]" />
-            <div className="absolute h-36 w-36 sm:h-40 sm:w-40 rounded-full border border-cyan-400/30 animate-[logo-sonar-ring_3.6s_cubic-bezier(0,0,0.2,1)_infinite_1.2s]" />
-            <div className="absolute h-36 w-36 sm:h-40 sm:w-40 rounded-full border border-emerald-500/25 animate-[logo-sonar-ring_3.6s_cubic-bezier(0,0,0.2,1)_infinite_2.4s]" />
-          </div>
-
-          {/* Subtle Ambient Ring */}
-          <div className="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-emerald-500/20 via-cyan-500/10 to-transparent blur-xl transition-all duration-700" />
-          
+        {/* Still WAMS Logo with Mild Opacity Fade In/Out */}
+        <div className="relative mb-8 flex items-center justify-center">
           {/* Logo Container */}
-          <div className="relative flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center rounded-3xl border border-emerald-500/25 bg-zinc-900/90 p-5 shadow-[0_0_60px_rgba(16,185,129,0.2)] backdrop-blur-xl transition-transform duration-700 hover:scale-105">
+          <div className="relative flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center rounded-3xl border border-white/10 bg-zinc-900/80 p-5 animate-[mild-fade_2.8s_ease-in-out_infinite]">
             <img
               src="/WAMSlogo.png"
               alt="WAMS Logo"
-              className="h-full w-full object-contain filter drop-shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all duration-700 animate-[logo-float_3.5s_ease-in-out_infinite]"
+              className="h-full w-full object-contain"
             />
           </div>
         </div>
@@ -190,21 +180,21 @@ export const SplashIntro: React.FC<SplashIntroProps> = ({ onComplete }) => {
           WhatsApp Monitor
         </p>
 
-        {/* --- Minimalist Sleek 1px Emerald Shimmer Loading Bar --- */}
+        {/* --- Minimalist Sleek 1px Loading Bar --- */}
         <div className="mt-12 w-48 sm:w-56">
           <div className="h-[2px] w-full overflow-hidden rounded-full bg-zinc-900/80">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.9)] transition-all duration-100 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-400 transition-all duration-100 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
       </div>
 
-      {/* --- Whitish, Visible Footer: v2.4.0 // Developed by Collins Ogada (No Green Glow) --- */}
+      {/* --- Whitish, Visible Footer: v2.4.0 // Developed by Collins Ogada (No Glow) --- */}
       <footer className="z-20 flex flex-col items-center justify-center gap-1.5 text-center pb-2">
-        <p className="text-xs font-mono tracking-[0.25em] text-zinc-300 font-medium uppercase drop-shadow-[0_0_8px_rgba(255,255,255,0.15)]">
-          v2.4.0 <span className="text-zinc-500 mx-1.5">//</span> Developed by <span className="text-zinc-100 font-semibold drop-shadow-[0_0_10px_rgba(255,255,255,0.35)]">Collins Ogada</span>
+        <p className="text-xs font-mono tracking-[0.25em] text-zinc-300 font-medium uppercase">
+          v2.4.0 <span className="text-zinc-500 mx-1.5">//</span> Developed by <span className="text-white font-semibold">Collins Ogada</span>
         </p>
       </footer>
     </div>

@@ -3,6 +3,8 @@ const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
 const http = require('http');
+const os = require('os');
+const { machineIdSync } = require('node-machine-id');
 
 let mainWindow = null;
 let tray = null;
@@ -36,12 +38,14 @@ function checkHealth(url) {
 }
 
 // Helper to wait until server is listening
-async function waitForServer(url, timeoutMs = 15000) {
+async function waitForServer(url, timeoutMs = 30000) {
+  // Give the Node process a moment to spawn before we start polling
+  await new Promise((r) => setTimeout(r, 500));
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     const isUp = await checkHealth(url);
     if (isUp) return true;
-    await new Promise((r) => setTimeout(r, 250));
+    await new Promise((r) => setTimeout(r, 500));
   }
   return false;
 }
@@ -67,6 +71,7 @@ async function ensureBackendServer() {
   }
 
   console.log('[Electron] Spawning embedded backend server:', backendEntry);
+  const deviceId = machineIdSync();
   backendProcess = spawn(process.execPath, [backendEntry], {
     env: { 
       ...process.env, 
@@ -74,7 +79,11 @@ async function ensureBackendServer() {
       PORT: '3001', 
       NODE_ENV: 'production',
       USER_DATA_PATH: app.getPath('userData'),
-      RESOURCES_PATH: isPackaged ? process.resourcesPath : ''
+      RESOURCES_PATH: isPackaged ? process.resourcesPath : '',
+      DEVICE_ID: deviceId,
+      OS_PLATFORM: os.platform(),
+      OS_VERSION: os.release(),
+      HOSTNAME: os.hostname()
     },
     stdio: 'inherit'
   });
@@ -88,7 +97,7 @@ async function ensureBackendServer() {
   });
 
   // Wait for health check to succeed
-  const ready = await waitForServer(healthUrl, 15000);
+  const ready = await waitForServer(healthUrl, 30000);
   if (ready) {
     console.log('[Electron] Backend server is ready!');
   } else {

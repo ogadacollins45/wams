@@ -62,3 +62,6 @@ Thumbs.db
 .windsurf/
 .agents/
 .gemini/
+
+# ── Admin Dashboard ─────────────────────────────────────────────
+wams-admin/
