@@ -12,6 +12,7 @@
     "build": "npm run build --workspaces --if-present",
     "desktop": "npm run build && npm run start --workspace=whatsapp-monitor-desktop",
     "desktop:dev": "npm run build --workspace=backend && npm run start --workspace=whatsapp-monitor-desktop -- --dev",
+    "prebuild:desktop": "node scripts/build-staging.js",
     "build:desktop": "npm run build && npm run dist --workspace=whatsapp-monitor-desktop"
   },
   "devDependencies": {

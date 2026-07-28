@@ -1,7 +1,8 @@
 {
-  "appId": "com.whatsappmonitor.desktop",
+  "appId": "com.wiktechnologies.whatsappmonitor",
   "productName": "WhatsApp Monitor",
   "electronVersion": "34.5.8",
+  "copyright": "© 2026 WIK Technologies. All rights reserved.",
   "directories": {
     "output": "dist"
   },
@@ -12,37 +13,9 @@
   ],
   "extraResources": [
     {
-      "from": "../backend/dist",
-      "to": "backend/dist",
+      "from": "dist/_staging",
+      "to": "backend",
       "filter": ["**/*"]
-    },
-    {
-      "from": "../backend/package.json",
-      "to": "backend/package.json"
-    },
-    {
-      "from": "../backend/dev.db",
-      "to": "backend/dev.db"
-    },
-    {
-      "from": "../../node_modules",
-      "to": "backend/node_modules",
-      "filter": [
-        "**/*",
-        "!shared",
-        "!.bin",
-        "!.cache",
-        "!@types",
-        "!typescript",
-        "!electron",
-        "!electron-builder",
-        "!vite"
-      ]
-    },
-    {
-      "from": "../shared",
-      "to": "backend/node_modules/shared",
-      "filter": ["**/*", "!node_modules", "!src"]
     },
     {
       "from": "../frontend/dist",
@@ -53,14 +26,17 @@
   "win": {
     "icon": "icon.png",
     "target": [
-      "nsis",
-      "portable"
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
     ]
   },
   "nsis": {
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
-    "createStartMenuShortcut": true
+    "createStartMenuShortcut": true,
+    "license": "license.txt"
   }
 }

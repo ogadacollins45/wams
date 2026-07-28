@@ -1,0 +1,265 @@
+================================================================================
+         WHATSAPP MONITOR (WAMS) -- END USER LICENSE AGREEMENT (EULA)
+================================================================================
+
+Developer:  Collins Ogada
+Contact:    collinsogada452@gmail.com  |  +254 701 430 850 (WhatsApp)
+Product:    WhatsApp Monitor (WAMS) v2.4.0
+Effective:  Upon installation
+
+PLEASE READ THIS AGREEMENT CAREFULLY BEFORE INSTALLING OR USING THIS SOFTWARE.
+BY CHECKING "I ACCEPT THE AGREEMENT" AND PROCEEDING WITH INSTALLATION, YOU
+ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTOOD, AND AGREE TO BE BOUND BY ALL THE
+TERMS AND CONDITIONS SET FORTH BELOW. IF YOU DO NOT AGREE, CLICK "I DO NOT
+ACCEPT" AND DO NOT INSTALL THE SOFTWARE.
+
+================================================================================
+1. GRANT OF LICENSE
+================================================================================
+
+Collins Ogada ("Developer") grants you ("User") a non-exclusive,
+non-transferable, revocable, single-seat license to install and use WhatsApp
+Monitor (WAMS) solely for your personal or internal business purposes, on one
+(1) device at a time, subject to the terms of this Agreement.
+
+This license is personal to you. You may not sublicense, sell, resell, rent,
+lease, transfer, assign, or otherwise commercially exploit or make available to
+any third party the software or this license.
+
+================================================================================
+2. DESCRIPTION OF SOFTWARE
+================================================================================
+
+WhatsApp Monitor (WAMS) is a desktop tool that connects to a WhatsApp account
+via the device on which it is installed and provides keyword monitoring, message
+alerting, and activity tracking capabilities for that account. The software is
+intended solely as a productivity and awareness tool.
+
+================================================================================
+3. USER RESPONSIBILITIES AND CONSENT OBLIGATION
+================================================================================
+
+YOU, THE USER, ARE SOLELY AND EXCLUSIVELY RESPONSIBLE FOR:
+
+  (a) Ensuring that you have full legal authority, ownership, or explicit
+      written consent from all relevant parties before monitoring any WhatsApp
+      account or conversation using this software;
+
+  (b) Complying with all applicable local, national, and international laws
+      and regulations governing privacy, data protection, electronic
+      communications interception, and surveillance in your jurisdiction,
+      including but not limited to the Kenya Data Protection Act, 2019, and
+      any equivalent legislation applicable to you;
+
+  (c) Obtaining informed consent from any individual whose communications may
+      be monitored, reviewed, or recorded through the use of this software;
+
+  (d) Ensuring the software is used only on accounts and devices that you
+      own or have explicit authorisation to monitor.
+
+The Developer makes no representation that the use of this software is lawful
+in any particular jurisdiction. It is your responsibility to seek independent
+legal advice if you are uncertain about the legality of your intended use.
+
+================================================================================
+4. PROHIBITED USE
+================================================================================
+
+You expressly agree that you will NOT use this software to:
+
+  (a) Monitor, surveil, intercept, or record the communications of any person
+      without their knowledge and explicit consent;
+
+  (b) Engage in stalking, harassment, intimidation, blackmail, or any other
+      form of abuse against any individual;
+
+  (c) Collect, store, or transmit personal data of third parties in violation
+      of applicable data protection laws;
+
+  (d) Conduct corporate espionage, industrial spying, or competitor
+      intelligence gathering in violation of any law or regulation;
+
+  (e) Facilitate any criminal, fraudulent, or unlawful activity of any kind.
+
+Any violation of this section constitutes immediate grounds for license
+termination and may expose you to civil or criminal liability.
+
+================================================================================
+5. DISCLAIMER OF LIABILITY -- DATA BREACHES AND SECURITY INCIDENTS
+================================================================================
+
+THE DEVELOPER DOES NOT STORE, TRANSMIT, OR HAVE ACCESS TO YOUR WHATSAPP
+MESSAGES, CONTACTS, CONVERSATIONS, OR ANY PERSONAL DATA PROCESSED BY THIS
+SOFTWARE. ALL DATA REMAINS ON YOUR LOCAL DEVICE.
+
+THE DEVELOPER SHALL BEAR ABSOLUTELY NO LIABILITY, UNDER ANY THEORY OF LAW,
+FOR:
+
+  (a) Any unauthorised access to, disclosure of, or breach of data stored or
+      processed by this software on your device;
+
+  (b) Any data loss, corruption, or leakage arising from your use of this
+      software or your device's security configuration;
+
+  (c) Any security vulnerabilities in your device, operating system, network,
+      or any third-party services you connect to;
+
+  (d) Any interception of data in transit between the software and any remote
+      service (including WhatsApp's servers);
+
+  (e) Any consequences arising from your failure to secure your device,
+      credentials, or installation.
+
+YOU USE THIS SOFTWARE ENTIRELY AT YOUR OWN RISK. YOU ARE SOLELY RESPONSIBLE
+FOR MAINTAINING APPROPRIATE SECURITY MEASURES ON YOUR DEVICE AND NETWORK.
+
+================================================================================
+6. WHATSAPP TERMS OF SERVICE -- DISCLAIMER
+================================================================================
+
+WhatsApp Monitor (WAMS) is an independent third-party tool and is not
+affiliated with, endorsed by, sponsored by, or in any way officially connected
+to WhatsApp Inc., Meta Platforms Inc., or any of their subsidiaries or
+affiliates. "WhatsApp" is a trademark of WhatsApp Inc.
+
+This software interacts with WhatsApp through unofficial means. WhatsApp's
+Terms of Service ("WhatsApp ToS") prohibit certain types of automated or
+third-party access. BY INSTALLING THIS SOFTWARE, YOU ACKNOWLEDGE AND ACCEPT
+THAT:
+
+  (a) Your use of this software may constitute a breach of WhatsApp's Terms
+      of Service;
+
+  (b) WhatsApp may, at any time and at their sole discretion, ban, suspend, or
+      restrict the account used with this software;
+
+  (c) The Developer bears no responsibility for any account bans, restrictions,
+      or suspensions imposed by WhatsApp as a result of your use of this
+      software;
+
+  (d) The Developer makes no warranty that this software will remain
+      compatible with WhatsApp's platform, as WhatsApp may change its systems
+      at any time without notice.
+
+================================================================================
+7. DISCLAIMER OF WARRANTIES
+================================================================================
+
+THIS SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE
+LAW, THE DEVELOPER EXPRESSLY DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT
+LIMITED TO:
+
+  - Warranties of merchantability or fitness for a particular purpose;
+  - Warranties that the software will be error-free, uninterrupted, or secure;
+  - Warranties that defects will be corrected;
+  - Warranties regarding the accuracy or reliability of any results obtained
+    through use of the software.
+
+================================================================================
+8. LIMITATION OF LIABILITY
+================================================================================
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+DEVELOPER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL,
+PUNITIVE, OR EXEMPLARY DAMAGES WHATSOEVER, INCLUDING BUT NOT LIMITED TO:
+
+  - Loss of profits, revenue, data, goodwill, or business;
+  - Cost of substitute goods or services;
+  - Personal injury or property damage;
+
+ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE THIS
+SOFTWARE, EVEN IF THE DEVELOPER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGES.
+
+THE DEVELOPER'S TOTAL CUMULATIVE LIABILITY TO YOU FOR ALL CLAIMS ARISING FROM
+OR RELATED TO THIS AGREEMENT OR THE SOFTWARE SHALL NOT EXCEED THE GREATER OF:
+(a) THE AMOUNT YOU ACTUALLY PAID FOR THIS SOFTWARE LICENSE, OR (b) ONE US
+DOLLAR (USD $1.00).
+
+================================================================================
+9. INDEMNIFICATION
+================================================================================
+
+You agree to fully indemnify, defend, and hold harmless Collins Ogada, his
+agents, and representatives from and against any and all claims, damages,
+obligations, losses, liabilities, costs, debts, and expenses (including
+reasonable legal fees) arising from:
+
+  (a) Your use or misuse of this software;
+  (b) Your violation of any term of this Agreement;
+  (c) Your violation of any applicable law, regulation, or third-party right,
+      including any privacy, data protection, or intellectual property right;
+  (d) Any claim by a third party that your use of this software caused them
+      harm.
+
+================================================================================
+10. REMOTE LICENSE ENFORCEMENT
+================================================================================
+
+This software includes a remote licensing system. Upon startup and periodically
+during operation, the software will contact a remote server operated by the
+Developer to verify that your license is valid and active.
+
+BY INSTALLING THIS SOFTWARE, YOU ACKNOWLEDGE AND CONSENT THAT:
+
+  (a) Your device identifier (a non-reversible hash of your hardware
+      characteristics), hostname, operating system, and application version
+      will be transmitted to the Developer's licensing server for the sole
+      purpose of license verification;
+
+  (b) The Developer may, at his sole discretion and without prior notice,
+      suspend or revoke your license at any time if you are found to be in
+      violation of this Agreement;
+
+  (c) Upon suspension or revocation, the software will cease to function
+      until the license is reinstated by the Developer;
+
+  (d) No refund or compensation is payable upon license suspension or
+      revocation resulting from a breach of this Agreement.
+
+================================================================================
+11. TERMINATION
+================================================================================
+
+This license is effective until terminated. It will terminate automatically,
+without notice from the Developer, if you fail to comply with any term of this
+Agreement. Upon termination, you must destroy all copies of the software in
+your possession.
+
+The Developer reserves the right to terminate your license remotely via the
+licensing system described in Section 10.
+
+================================================================================
+12. GOVERNING LAW AND DISPUTE RESOLUTION
+================================================================================
+
+This Agreement shall be governed by and construed in accordance with the laws
+of the Republic of Kenya, without regard to its conflict of law principles.
+
+Any dispute arising out of or in connection with this Agreement shall first be
+attempted to be resolved amicably by contacting the Developer at:
+
+  Email:    collinsogada452@gmail.com
+  WhatsApp: +254 701 430 850
+
+If the dispute cannot be resolved amicably within thirty (30) days, it shall
+be submitted to the exclusive jurisdiction of the courts of Nairobi, Kenya.
+
+================================================================================
+13. ENTIRE AGREEMENT
+================================================================================
+
+This Agreement constitutes the entire agreement between you and Collins Ogada
+with respect to the subject matter hereof and supersedes all prior or
+contemporaneous understandings, agreements, representations, or warranties,
+whether written or oral, regarding the software.
+
+If any provision of this Agreement is held to be invalid or unenforceable, the
+remaining provisions shall continue in full force and effect.
+
+================================================================================
+            Copyright (c) 2025 Collins Ogada. All rights reserved.
+            WhatsApp Monitor (WAMS) is an independent product.
+            Not affiliated with WhatsApp Inc. or Meta Platforms Inc.
+================================================================================

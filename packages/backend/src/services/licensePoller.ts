@@ -65,8 +65,9 @@ async function poll() {
       sse.broadcast('license_status', { active: result.active, status: newStatus, message: result.message });
 
       if (newStatus === 'REVOKED') {
-        logger.error('License REVOKED — disconnecting WhatsApp.');
-        await whatsappClient.disconnect();
+        // Suspend (not logout) so credentials survive — admin can reactivate without re-scan
+        logger.error('License REVOKED — suspending WhatsApp (credentials preserved).');
+        whatsappClient.suspend();
       } else if (newStatus === 'SUSPENDED') {
         logger.warn('License SUSPENDED — suspending WhatsApp.');
         whatsappClient.suspend();

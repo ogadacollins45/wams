@@ -1,6 +1,6 @@
 {
   "name": "whatsapp-monitor-desktop",
-  "version": "1.0.0",
+  "version": "2.4.0",
   "description": "WhatsApp Monitor Signal Intelligence - Windows Desktop App",
   "private": true,
   "main": "main.js",
@@ -10,7 +10,7 @@
     "dist": "electron-builder --win --x64",
     "pack": "electron-builder --dir"
   },
-  "author": "Antigravity",
+  "author": "WIK Technologies",
   "license": "ISC",
   "devDependencies": {
     "electron": "^34.0.0",
